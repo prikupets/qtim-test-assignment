@@ -1,0 +1,61 @@
+<head>
+  <style>
+      ._auth-btn {
+          border: 1px solid rgb(50, 50, 159);
+          color: rgb(50, 50, 159);
+          font-weight: normal;
+          margin-left: 0.5em;
+          padding: 4px 8px;
+          display: inline-block;
+          text-decoration: none;
+          cursor: pointer;
+      }
+  </style>
+</head>
+<body>
+<div id="redoc-container"></div>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/redoc-try-it-out/dist/try-it-out.min.js"></script>
+<div id="redoc_container"></div>
+<script>
+  function initRedoc() {
+    RedocTryItOut.init(
+      `${window.location.href.split('redoc')[0]}openapi.json`,
+      { title: "API" },
+      document.getElementById("redoc_container"),
+    );
+  }
+
+  function shortenOperations() {
+    const targetNode = document.body;
+    const config = { childList: true, subtree: true };
+
+    const callback = function(mutationsList, observer) {
+      for (let mutation of mutationsList) {
+        if (mutation.type === 'childList') {
+          mutation.addedNodes.forEach(node => {
+            if (node.nodeType === 1 && node.matches('.sc-dkQUaI.jZIJIY')) {
+              const operationText = node.innerText;
+              node.innerText = operationText.substring(operationText.indexOf("_") + 1);
+            }
+            
+            if (node.nodeType === 1) {
+              node.querySelectorAll('.sc-dkQUaI.jZIJIY').forEach(operation => {
+                const operationText = operation.innerText;
+                operation.innerText = operationText.substring(operationText.indexOf("_") + 1);
+              });
+            }
+          });
+        }
+      }
+    };
+
+    const observer = new MutationObserver(callback);
+    observer.observe(targetNode, config);
+
+    console.log("Observer set up to modify elements once they appear.");
+  }
+
+  initRedoc();
+  shortenOperations();
+</script>
+</body>
